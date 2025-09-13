@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6;
+  }
+}
+
+/* Print and PDF Export Styles */
+@media print,
+(max-width: 0) {
+  body {
+    @apply bg-white text-black;
+  }
+
+  #resume-preview {
+    @apply bg-white text-black;
+    width: 210mm !important;
+    min-height: 297mm !important;
+    padding: 15mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Hide non-printable elements */
+  .no-print,
+  button,
+  .sticky,
+  nav,
+  header:not(.resume-header),
+  .sidebar:not(.resume-sidebar) {
+    display: none !important;
+  }
+
+  /* Ensure proper text rendering */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  /* Page break controls */
+  .page-break-before {
+    page-break-before: always !important;
+  }
+
+  .page-break-after {
+    page-break-after: always !important;
+  }
+
+  .page-break-avoid {
+    page-break-inside: avoid !important;
+  }
+
+  /* Typography adjustments for PDF */
+  h1 {
+    font-size: 24px !important;
+  }
+
+  h2 {
+    font-size: 18px !important;
+  }
+
+  h3 {
+    font-size: 16px !important;
+  }
+
+  h4 {
+    font-size: 14px !important;
+  }
+
+  /* Spacing adjustments */
+  .mb-8 {
+    margin-bottom: 16px !important;
+  }
+
+  .mb-6 {
+    margin-bottom: 12px !important;
+  }
+
+  .mb-4 {
+    margin-bottom: 8px !important;
+  }
+
+  .mb-2 {
+    margin-bottom: 4px !important;
+  }
+
+  .mt-8 {
+    margin-top: 16px !important;
+  }
+
+  .mt-6 {
+    margin-top: 12px !important;
+  }
+
+  .mt-4 {
+    margin-top: 8px !important;
+  }
+
+  .mt-2 {
+    margin-top: 4px !important;
+  }
+}
+
+/* PDF-specific styles for html2pdf */
+.pdf-export-mode {
+  @apply bg-white text-black;
+  width: 210mm !important;
+  min-height: 297mm !important;
+  padding: 15mm !important;
+  margin: 0 auto !important;
+  box-shadow: none !important;
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+}
+
+.pdf-export-mode * {
+  color: #000 !important;
+  background-color: transparent !important;
+}
+
+.pdf-export-mode a {
+  color: #2563eb !important;
+  text-decoration: none !important;
+}

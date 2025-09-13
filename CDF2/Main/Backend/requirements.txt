@@ -1,0 +1,36 @@
+# Flask and web framework dependencies
+Flask==2.3.3
+Flask-CORS==4.0.0
+gunicorn==21.2.0
+
+# Firebase dependencies
+firebase-admin==6.2.0
+google-cloud-firestore==2.12.0
+
+# Google Gemini AI
+google-generativeai==0.3.2
+
+# PDF processing and generation
+reportlab==4.0.4
+PyPDF2==3.0.1
+
+# Document processing
+pdfplumber==0.9.0
+python-docx==0.8.11
+
+# Utility libraries
+python-dotenv==1.0.0
+requests==2.31.0
+
+# Data processing (compatible versions for Python 3.12)
+pandas==2.1.4
+numpy==1.26.2
+
+# Image processing (optional for enhanced PDF features)
+Pillow==10.0.1
+
+# Development dependencies
+pytest==7.4.2
+pytest-flask==1.2.0
+black==23.7.0
+flake8==6.0.0
